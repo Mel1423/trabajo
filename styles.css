@@ -1,0 +1,170 @@
+/* Estilos generales y de la interfaz de Tickets */
+:root {
+    --color-header: #004d61;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-pdf-btn: #007bff; /* Azul para el botón PDF */
+    --color-bg-light: #f7f7f7;
+    --color-border: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e9ecef;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+/* --- SECCIÓN DE BÚSQUEDA Y DESCRIPCIÓN --- */
+.search-section, .description-section {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    margin-bottom: 20px;
+    background-color: var(--color-bg-light);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* Estilo para todos los inputs y textareas */
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+/* Fila de información del estudiante (Organiza inputs de autocompletado) */
+.student-info-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Nombre más ancho, Edad y Aula más cortos */
+    gap: 10px;
+}
+
+.student-info-row input {
+    background-color: #eee; 
+    margin-bottom: 0;
+}
+
+/* Ocultar etiquetas dentro de la fila de información */
+.student-info-row label {
+    display: none;
+}
+
+/* --- BOTONES --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-add {
+    background-color: var(--color-success);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-add:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.btn-add:disabled {
+    background-color: #90d39e;
+    cursor: not-allowed;
+}
+
+.btn-delete {
+    background-color: var(--color-danger);
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.9em;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+/* Botón de Generar PDF */
+.btn-save {
+    background-color: var(--color-pdf-btn);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-save:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.btn-save:disabled {
+    background-color: #a0c4f4;
+    cursor: not-allowed;
+}
+
+
+/* --- TABLA DE TICKETS --- */
+#tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#tickets-table th, #tickets-table td {
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    text-align: left;
+    font-size: 0.9em;
+}
+
+#tickets-table th {
+    background-color: var(--color-header);
+    color: white;
+    font-weight: 500;
+}
+
+#tickets-table td:nth-child(5) {
+    text-align: center; /* Columna de Acciones */
+    width: 100px;
+}
+
+/* --- DESCRIPCIÓN --- */
+#common-description {
+    min-height: 80px;
+    resize: vertical;
+}
